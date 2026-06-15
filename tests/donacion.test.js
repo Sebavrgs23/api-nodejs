@@ -23,7 +23,7 @@ test("POST /estados-donacion -> Debe crear un estado correctamente (201)", async
     .post("/estados-donacion")
     .send({ nombre: "Pendiente" });
 
-    if (res.statusCode !== 201) console.log("🚨 DETALLE ERROR POST ESTADO:", res.body);
+    if (res.statusCode !== 201) console.log("DETALLE ERROR POST ESTADO:", res.body);
 
     expect(res.statusCode).toBe(201);
     expect(res.body).toHaveProperty("id");
@@ -46,7 +46,7 @@ test("POST /estados-donacion -> Debe rechazar un estado con nombre vacío (400)"
 test("GET /estados-donacion -> Debe obtener la lista de estados (200)", async () => {
     const res = await request(app).get("/estados-donacion");
 
-    if (res.statusCode !== 200) console.log("🚨 DETALLE ERROR GET ESTADOS:", res.body);
+    if (res.statusCode !== 200) console.log("DETALLE ERROR GET ESTADOS:", res.body);
 
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
@@ -65,7 +65,7 @@ test("POST /donaciones -> Debe registrar una donación exitosamente (201)", asyn
         observacion: "Donación inicial de insumos médicos"
     });
 
-    if (res.statusCode !== 201) console.log("🚨 DETALLE ERROR POST DONACIÓN:", res.body);
+    if (res.statusCode !== 201) console.log("DETALLE ERROR POST DONACIÓN:", res.body);
 
     expect(res.statusCode).toBe(201);
     expect(res.body).toHaveProperty("id");
@@ -86,7 +86,7 @@ test("POST /donaciones -> Debe rechazar si falta un campo obligatorio como canti
         estadoId: estadoTestId
     });
 
-    if (res.statusCode !== 400) console.log("🚨 DETALLE ERROR POST DONACIÓN VACÍA:", res.body);
+    if (res.statusCode !== 400) console.log("DETALLE ERROR POST DONACIÓN VACÍA:", res.body);
 
     expect(res.statusCode).toBe(400);
     expect(res.body.errors[0].campo).toBe("cantidad");
@@ -95,7 +95,7 @@ test("POST /donaciones -> Debe rechazar si falta un campo obligatorio como canti
 test("GET /donaciones/:id -> Debe retornar una donación específica por su ID (200)", async () => {
     const res = await request(app).get(`/donaciones/${donacionTestId}`);
 
-    if (res.statusCode !== 200) console.log("🚨 DETALLE ERROR GET DONACIÓN ID:", res.body);
+    if (res.statusCode !== 200) console.log("DETALLE ERROR GET DONACIÓN ID:", res.body);
 
     expect(res.statusCode).toBe(200);
     expect(res.body.id).toBe(donacionTestId);
